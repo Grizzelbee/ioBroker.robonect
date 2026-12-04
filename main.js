@@ -14,6 +14,7 @@ const jsonLogic = require('./lib/json_logic.js');
 const axios = require('axios');
 const http = require('http');
 const url = require('url');
+const { registerUsedResource } = require('./lib/usedResources');
 
 class Robonect extends utils.Adapter {
 
@@ -229,6 +230,7 @@ class Robonect extends utils.Adapter {
         const pushService = http.createServer(requestListener);
         pushService.listen(this.ps_port, this.ps_host, () => {
             this.log.info(`Server for Robonect push-service is listening on http://${this.ps_host}:${this.ps_port}`);
+            registerUsedResource(this, 'tcpPort', this.ps_host ? { port: Number(this.ps_port), bind: this.ps_host } : { port: Number(this.ps_port) }).catch(() => {});
         });
     }
 
